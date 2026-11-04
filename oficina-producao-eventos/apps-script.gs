@@ -18,14 +18,14 @@
 const VAGAS = 20;
 // Horário de São Luís (UTC−3). Precisam bater com o index.html.
 const ABERTURA = new Date("2026-11-16T00:00:00-03:00");
-const ENCERRAMENTO = new Date("2026-12-04T23:59:59-03:00");
+const ENCERRAMENTO = new Date("2026-11-30T23:59:59-03:00");
 const TOTAL_ACEITES = 4;
 
 const COLUNAS = [
   "Ordem", "Protocolo", "Enviado em", "Nome completo", "E-mail", "WhatsApp",
   "Faz curso superior", "Curso", "Período", "Na Uniasselvi", "Instituição", "Matrícula", "Experiência com eventos", "Experiência (detalhes)",
   "Disponível p/ equipe de produção", "Termo aceito",
-  "Presente 09/12", "Presente 10/12", "Escolhido(a) p/ equipe"
+  "Presente 10/12", "Presente 11/12", "Escolhido(a) p/ equipe"
 ];
 const ABAS = {
   inscricoes: { nome: "Inscrições", colunas: COLUNAS },
