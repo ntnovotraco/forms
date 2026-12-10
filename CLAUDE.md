@@ -60,6 +60,8 @@ Passo a passo para a usuária (os erros entre parênteses já aconteceram):
 4. Autorizar (Avançado → Acessar) e copiar a URL que termina em `/exec`.
 5. Ao mudar o código depois: **Gerenciar implantações → ✏️ → Versão: Nova versão**. Salvar sozinho não atualiza a URL.
 
+Fórmulas criadas pelo script (`setFormula`) seguem o idioma da planilha: em português o separador é `;`, não `,` (com vírgula dá `#ERROR!`). Veja `resumo()` em `avaliacao-oficina-producao/apps-script.gs`.
+
 Para conferir: abrir a URL `/exec` no navegador deve mostrar `{"ok":true,...}`. Se aparecer tela de login do Google, o acesso está errado.
 
 Formulários existentes:
@@ -68,6 +70,7 @@ Formulários existentes:
 |---|---|---|
 | Inscrição de Food Trucks · Festival de Natal Equatorial 2026 | `festival-natal-foodtrucks/` | implantação `AKfycbzsDw9D...KBFwSkE8` (URL completa no `ENDPOINT` do index.html) |
 | Oficina de Produção de Eventos (20 vagas, inscrições 16/11 a 30/11, oficina 10 e 11/12) | `oficina-producao-eventos/` | implantação `AKfycbwED_SY...my1N3qhvw43` (URL completa no `ENDPOINT` do index.html). Testar com `?teste` (aba Testes); `?teste=espera` simula vagas esgotadas. Depois da 20ª inscrição as novas vão para a aba Fila de espera |
+| Avaliação da Oficina de Produção (pesquisa de satisfação: NPS 0–10, notas 1–5, comentários; nome opcional) | `avaliacao-oficina-producao/` | planilha "Avaliação · Oficina de Produção de Eventos 2026", implantação `AKfycbwmMQu6...DsDIyA` (URL completa no `ENDPOINT` do index.html; existe também uma implantação v1 duplicada, sem uso). Fluxo sem tela de regras: abertura → perguntas → agradecimento. Abas Respostas, Testes (`?teste`) e Resumo (NPS e médias por fórmula, criada no 1º envio real). Quem já enviou vê "Avaliação já enviada" no mesmo navegador |
 
 ## Publicar
 

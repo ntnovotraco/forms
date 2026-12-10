@@ -1,0 +1,656 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Avaliação · Oficina de Produção de Eventos 2026</title>
+<meta name="description" content="Pesquisa de satisfação da Oficina de Produção de Eventos 2026 (10 e 11/12, Auditório da Praça Maria Aragão, São Luís). Leva cerca de 2 minutos.">
+<meta name="theme-color" content="#003E91">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://forms.novotraco.com/avaliacao-oficina-producao/">
+<meta property="og:title" content="Como foi a Oficina de Produção de Eventos?">
+<meta property="og:site_name" content="Festival de Natal Equatorial">
+<meta property="og:description" content="Conte o que você achou da oficina. Leva cerca de 2 minutos e ajuda a melhorar as próximas edições.">
+<meta property="og:image" content="https://forms.novotraco.com/avaliacao-oficina-producao/og-image.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Oficina de Produção de Eventos · Festival de Natal 5 anos">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Como foi a Oficina de Produção de Eventos?">
+<meta name="twitter:description" content="Conte o que você achou da oficina. Leva cerca de 2 minutos.">
+<meta name="twitter:image" content="https://forms.novotraco.com/avaliacao-oficina-producao/og-image.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+/* Pesquisa de satisfação: abertura centralizada; depois todas as perguntas numa coluna única. Tema claro único, mesmos tokens dos outros formulários. */
+:root {
+  --bg: #ffffff;
+  --ink: #1b2230;
+  --muted: #66707e;
+  --line: #cfd6e0;
+  --accent: #003E91;
+  --accent-soft: #e9eff8;
+  --track: #c3cfe3;
+  --field-line: #8e9ab0;
+  --accent-ink: #ffffff;
+  --error: #c4283d;
+  --error-soft: #fcecee;
+  --topbar-h: 6rem;
+  --font: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { height: 100%; }
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 1rem; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+
+/* Progresso */
+.progress { position: fixed; top: 0; left: 0; right: 0; height: calc(4px + env(safe-area-inset-top, 0px)); padding-top: env(safe-area-inset-top, 0px); background: linear-gradient(var(--track), var(--track)) bottom / 100% 4px no-repeat, var(--bg); z-index: 5; }
+.progress i { display: block; height: 4px; width: 0; background: var(--accent); transition: width .35s ease; }
+
+.stage { min-height: calc(100% - var(--topbar-h)); display: flex; align-items: center; padding: 3rem 1rem 4.5rem; }
+.stage.long { align-items: flex-start; }
+.screen { width: 100%; max-width: 40rem; margin: 0 auto; display: grid; gap: 1.25rem; }
+.screen[hidden] { display: none; }
+.screen.enter { animation: rise .4s ease both; }
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+
+/* Página de perguntas */
+.questions { gap: 0; }
+.page-head { display: grid; gap: .5rem; padding-bottom: 1rem; }
+.page-head h1 { margin: 0; font-size: clamp(1.6rem, 4.6vw, 2.1rem); font-weight: 600; line-height: 1.15; letter-spacing: -.01em; }
+.page-head p { margin: 0; color: var(--muted); }
+.back { justify-self: start; font: inherit; font-size: .9rem; color: var(--muted); background: transparent; border: 0; padding: 0; cursor: pointer; }
+.back:hover { color: var(--accent); }
+.group-title { margin: 0; padding-top: 3rem; color: var(--accent); font-size: .85rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+/* Sem linhas entre perguntas: o espaço separa; as únicas linhas da página são as dos campos */
+.qblock { display: grid; gap: 1rem; padding-block: 1.75rem; }
+
+/* Pergunta */
+.q { display: flex; gap: .6rem; align-items: baseline; }
+.q-num { color: var(--accent); font-weight: 600; font-size: 1rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.q-num::after { content: " →"; }
+.q h2 { margin: 0; font-size: clamp(1.2rem, 3.2vw, 1.45rem); font-weight: 500; line-height: 1.3; text-wrap: balance; }
+.q h2 .req { color: var(--accent); }
+.desc { margin: -.4rem 0 0; color: var(--muted); font-size: 1rem; max-width: 36rem; }
+.indent { padding-left: 2.35rem; display: grid; gap: 1rem; }
+@media (max-width: 30rem) { .indent { padding-left: 0; } }
+
+/* Campo grande */
+.big { width: 100%; font: inherit; font-size: clamp(1.15rem, 3vw, 1.4rem); color: var(--accent); background: transparent; border: 0; border-bottom: 1px solid var(--field-line); padding: .35rem 0 .5rem; border-radius: 0; outline: none; transition: border-color .2s; }
+.big::placeholder { color: color-mix(in srgb, var(--accent) 35%, var(--bg)); }
+.big:focus { border-bottom: 2px solid var(--accent); padding-bottom: calc(.5rem - 1px); }
+.big.bad { border-bottom-color: var(--error); }
+textarea.big { resize: none; min-height: 3.2rem; line-height: 1.4; overflow: hidden; }
+
+/* Opções */
+.options { display: grid; gap: .55rem; max-width: 30rem; }
+.opt { display: flex; align-items: center; gap: .75rem; width: 100%; text-align: left; font: inherit; font-size: 1.05rem; color: var(--accent); background: var(--accent-soft); border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); border-radius: 6px; padding: .55rem .75rem; cursor: pointer; transition: background .15s; }
+.opt:hover { background: color-mix(in srgb, var(--accent) 16%, var(--bg)); }
+.opt kbd { flex: none; font: inherit; font-size: .78rem; font-weight: 600; min-width: 1.5rem; height: 1.5rem; display: inline-grid; place-items: center; border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); border-radius: 4px; background: var(--bg); }
+.opt[aria-checked="true"] { border: 2px solid var(--accent); padding: calc(.55rem - 1px) calc(.75rem - 1px); }
+.opt[aria-checked="true"] kbd { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.opt .tick { margin-left: auto; opacity: 0; }
+.opt[aria-checked="true"] .tick { opacity: 1; }
+
+/* Escalas de nota (0 a 10 e 1 a 5) */
+.scale { display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); gap: .35rem; max-width: 34rem; }
+.scale.five { grid-template-columns: repeat(5, minmax(0, 1fr)); max-width: 17rem; }
+.pt { font: inherit; font-size: 1.05rem; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--accent); background: var(--accent-soft); border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); border-radius: 6px; height: 2.75rem; padding: 0; cursor: pointer; transition: background .15s; }
+.pt:hover { background: color-mix(in srgb, var(--accent) 16%, var(--bg)); }
+.pt[aria-checked="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.legend { display: flex; justify-content: space-between; gap: 1rem; max-width: 34rem; margin-top: -.5rem; color: var(--muted); font-size: .88rem; }
+.rates { display: grid; gap: .9rem; }
+.rate-row { display: grid; grid-template-columns: minmax(0, 1fr) 17rem; gap: .4rem 1.25rem; align-items: center; }
+.rate-label { color: var(--ink); }
+.rate-label small { display: block; color: var(--muted); font-size: .85rem; }
+.rate-row.bad .rate-label { color: var(--error); }
+@media (max-width: 36rem) { .rate-row { grid-template-columns: 1fr; } }
+
+/* Ações */
+.actions { display: flex; align-items: center; gap: .9rem; flex-wrap: wrap; }
+.btn { font: inherit; font-size: 1.1rem; font-weight: 600; color: var(--accent-ink); background: var(--accent); border: 0; border-radius: 6px; padding: .55rem 1.1rem; cursor: pointer; display: inline-flex; align-items: center; gap: .4rem; }
+.btn:hover { filter: brightness(1.1); }
+.btn:disabled { opacity: .6; cursor: progress; }
+.btn.big-btn { font-size: 1.2rem; padding: .7rem 1.5rem; }
+.hint { color: var(--muted); font-size: .85rem; }
+.hint b { font-weight: 600; }
+.error { display: inline-flex; align-items: center; gap: .4rem; justify-self: start; color: var(--error); background: var(--error-soft); border-radius: 4px; padding: .3rem .65rem; font-size: .92rem; }
+.error:empty { display: none; }
+.submit-area { display: grid; gap: 1rem; padding-top: 2.5rem; }
+button:focus-visible, .opt:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Abertura */
+.eyebrow { margin: 0; color: var(--accent); font-weight: 600; font-size: .9rem; letter-spacing: .06em; text-transform: uppercase; }
+.welcome h1 { margin: 0; font-size: clamp(2rem, 6vw, 2.8rem); font-weight: 600; line-height: 1.1; letter-spacing: -.01em; text-wrap: balance; }
+.welcome p.lead { margin: 0; color: var(--muted); font-size: 1.15rem; max-width: 34rem; }
+.facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem 1.5rem; margin: .25rem 0 .25rem; }
+.facts dt { color: var(--muted); font-size: .85rem; }
+.facts dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+.test-banner { position: fixed; left: 0; right: 0; bottom: 0; padding: .45rem 1rem calc(.45rem + env(safe-area-inset-bottom, 0px)); background: #fff4d6; color: #6b4e00; font-size: .85rem; text-align: center; z-index: 6; }
+
+/* Topo */
+.topbar { display: flex; justify-content: center; align-items: center; gap: clamp(.75rem, 3.5vw, 2rem); height: var(--topbar-h); padding-inline: 1rem; background: var(--accent-soft); border-bottom: 1px solid color-mix(in srgb, var(--accent) 15%, transparent); }
+.topbar img { display: block; width: auto; min-width: 0; }
+.tb-nt { height: 2.7rem; }
+.tb-festival { height: 4.4rem; }
+.tb-equatorial { height: 2.1rem; }
+.tb-sep { flex: none; width: 1px; height: 3rem; background: color-mix(in srgb, var(--accent) 30%, transparent); }
+@media (max-width: 30rem) { .tb-nt { height: 2rem; } .tb-festival { height: 3.3rem; } .tb-equatorial { height: 1.45rem; } .tb-sep { height: 2.4rem; } }
+
+/* Celular: tipografia um pouco menor no geral.
+   Campos ficam com no mínimo 16px para o iPhone não dar zoom ao tocar.
+   A escala de 0 a 10 quebra em duas linhas (0–5 e 6–10) para os botões não ficarem estreitos demais. */
+@media (max-width: 36rem) {
+  html { font-size: 93.75%; }
+  .welcome h1 { font-size: 1.75rem; }
+  .welcome p.lead { font-size: 1.02rem; }
+  .page-head h1 { font-size: 1.45rem; }
+  .q h2 { font-size: 1.1rem; }
+  .q-num { font-size: .92rem; }
+  .indent { gap: .85rem; }
+  .qblock { padding-block: 1.4rem; }
+  .big { font-size: 1.12rem; }
+  .opt { font-size: 1rem; }
+  .btn.big-btn { font-size: 1.08rem; }
+  .scale:not(.five) { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  input, select, textarea { font-size: max(16px, 1rem); }
+}
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+
+<div class="progress" aria-hidden="true"><i id="bar"></i></div>
+
+<header class="topbar">
+  <img class="tb-nt" src="logo-nt-education.svg" alt="NT Education" width="351" height="99">
+  <span class="tb-sep" aria-hidden="true"></span>
+  <img class="tb-festival" src="logo-festival.svg" alt="Festival de Natal" width="351" height="194">
+  <span class="tb-sep" aria-hidden="true"></span>
+  <img class="tb-equatorial" src="logo-equatorial.svg" alt="Equatorial Energia" width="280" height="74">
+</header>
+
+<form id="form" class="stage" novalidate autocomplete="on">
+
+  <!-- Abertura -->
+  <section class="screen welcome" data-id="inicio">
+    <p class="eyebrow">Pesquisa de satisfação</p>
+    <h1>Como foi a Oficina de Produção de Eventos?</h1>
+    <p class="lead">Queremos saber o que você achou. Suas respostas ajudam a melhorar as próximas oficinas.</p>
+    <dl class="facts">
+      <div><dt>Oficina</dt><dd>10 e 11/12/2026</dd></div>
+      <div><dt>Local</dt><dd>Auditório da Praça Maria Aragão</dd></div>
+    </dl>
+    <div class="actions">
+      <button type="button" class="btn big-btn" data-go="perguntas">Começar</button>
+      <span class="hint">pressione <b>Enter ↵</b> · leva cerca de 2 minutos</span>
+    </div>
+  </section>
+
+  <!-- Todas as perguntas -->
+  <section class="screen questions" data-id="perguntas" hidden>
+    <div class="page-head">
+      <button type="button" class="back" data-go="inicio">← Voltar ao início</button>
+      <h1>Sua avaliação</h1>
+      <p>Campos com <span style="color:var(--accent)">*</span> são obrigatórios. O preenchimento fica salvo neste navegador até você enviar.</p>
+    </div>
+
+    <h3 class="group-title">Avaliação geral</h3>
+
+    <div class="qblock" data-q="nps">
+      <div class="q"><span class="q-num"></span><h2 id="nps-t">De 0 a 10, o quanto você recomendaria esta oficina a um amigo ou colega?<span class="req">*</span></h2></div>
+      <div class="indent">
+        <div class="scale" role="radiogroup" aria-labelledby="nps-t">
+          <button type="button" class="pt" role="radio" aria-checked="false" data-value="0">0</button>
+          <button type="button" class="pt" role="radio" aria-checked="false" data-value="1">1</button>
+          <button type="button" class="pt" role="radio" aria-checked="false" data-value="2">2</button>
+          <button type="button" class="pt" role="radio" aria-checked="false" data-value="3">3</button>
+          <button type="button" class="pt" role="radio" aria-checked="false" data-value="4">4</button>
+          <button type="button" class="pt" role="radio" aria-checked="false" data-value="5">5</button>
+          <button type="button" class="pt" role="radio" aria-checked="false" data-value="6">6</button>
+          <button type="button" class="pt" role="radio" aria-checked="false" data-value="7">7</button>
+          <button type="button" class="pt" role="radio" aria-checked="false" data-value="8">8</button>
+          <button type="button" class="pt" role="radio" aria-checked="false" data-value="9">9</button>
+          <button type="button" class="pt" role="radio" aria-checked="false" data-value="10">10</button>
+          <input type="hidden" name="nps" id="nps">
+        </div>
+        <div class="legend"><span>0 · Nada provável</span><span>10 · Com certeza</span></div>
+        <span class="error"></span>
+      </div>
+    </div>
+
+    <div class="qblock" data-q="aspectos">
+      <div class="q"><span class="q-num"></span><h2>Dê uma nota para cada parte da oficina<span class="req">*</span></h2></div>
+      <p class="desc indent">1 = muito ruim · 5 = excelente</p>
+      <div class="indent">
+        <div class="rates">
+          <div class="rate-row">
+            <span class="rate-label" id="r-conteudo">Conteúdo apresentado</span>
+            <div class="scale five" role="radiogroup" aria-labelledby="r-conteudo">
+              <button type="button" class="pt" role="radio" aria-checked="false" data-value="1">1</button>
+              <button type="button" class="pt" role="radio" aria-checked="false" data-value="2">2</button>
+              <button type="button" class="pt" role="radio" aria-checked="false" data-value="3">3</button>
+              <button type="button" class="pt" role="radio" aria-checked="false" data-value="4">4</button>
+              <button type="button" class="pt" role="radio" aria-checked="false" data-value="5">5</button>
+              <input type="hidden" name="conteudo">
+            </div>
+          </div>
+          <div class="rate-row">
+            <span class="rate-label" id="r-didatica">Quem conduziu a oficina<small>clareza, domínio do assunto, atenção às dúvidas</small></span>
+            <div class="scale five" role="radiogroup" aria-labelledby="r-didatica">
+              <button type="button" class="pt" role="radio" aria-checked="false" data-value="1">1</button>
+              <button type="button" class="pt" role="radio" aria-checked="false" data-value="2">2</button>
+              <button type="button" class="pt" role="radio" aria-checked="false" data-value="3">3</button>
+              <button type="button" class="pt" role="radio" aria-checked="false" data-value="4">4</button>
+              <button type="button" class="pt" role="radio" aria-checked="false" data-value="5">5</button>
+              <input type="hidden" name="didatica">
+            </div>
+          </div>
+          <div class="rate-row">
+            <span class="rate-label" id="r-organizacao">Organização<small>inscrição, comunicação, pontualidade</small></span>
+            <div class="scale five" role="radiogroup" aria-labelledby="r-organizacao">
+              <button type="button" class="pt" role="radio" aria-checked="false" data-value="1">1</button>
+              <button type="button" class="pt" role="radio" aria-checked="false" data-value="2">2</button>
+              <button type="button" class="pt" role="radio" aria-checked="false" data-value="3">3</button>
+              <button type="button" class="pt" role="radio" aria-checked="false" data-value="4">4</button>
+              <button type="button" class="pt" role="radio" aria-checked="false" data-value="5">5</button>
+              <input type="hidden" name="organizacao">
+            </div>
+          </div>
+          <div class="rate-row">
+            <span class="rate-label" id="r-local">Local e estrutura<small>auditório, som, conforto</small></span>
+            <div class="scale five" role="radiogroup" aria-labelledby="r-local">
+              <button type="button" class="pt" role="radio" aria-checked="false" data-value="1">1</button>
+              <button type="button" class="pt" role="radio" aria-checked="false" data-value="2">2</button>
+              <button type="button" class="pt" role="radio" aria-checked="false" data-value="3">3</button>
+              <button type="button" class="pt" role="radio" aria-checked="false" data-value="4">4</button>
+              <button type="button" class="pt" role="radio" aria-checked="false" data-value="5">5</button>
+              <input type="hidden" name="local">
+            </div>
+          </div>
+          <div class="rate-row">
+            <span class="rate-label" id="r-duracao">Duração e horário<small>dois dias, das 14h às 18h</small></span>
+            <div class="scale five" role="radiogroup" aria-labelledby="r-duracao">
+              <button type="button" class="pt" role="radio" aria-checked="false" data-value="1">1</button>
+              <button type="button" class="pt" role="radio" aria-checked="false" data-value="2">2</button>
+              <button type="button" class="pt" role="radio" aria-checked="false" data-value="3">3</button>
+              <button type="button" class="pt" role="radio" aria-checked="false" data-value="4">4</button>
+              <button type="button" class="pt" role="radio" aria-checked="false" data-value="5">5</button>
+              <input type="hidden" name="duracao">
+            </div>
+          </div>
+        </div>
+        <span class="error"></span>
+      </div>
+    </div>
+
+    <h3 class="group-title">O que você levou da oficina</h3>
+
+    <div class="qblock" data-q="expectativas" data-choice>
+      <div class="q"><span class="q-num"></span><h2>A oficina atendeu às suas expectativas?<span class="req">*</span></h2></div>
+      <div class="indent">
+        <div class="options" role="radiogroup" aria-label="Expectativas">
+          <button type="button" class="opt" role="radio" aria-checked="false" data-value="Superou"><kbd>A</kbd>Superou<span class="tick">✓</span></button>
+          <button type="button" class="opt" role="radio" aria-checked="false" data-value="Atendeu"><kbd>B</kbd>Atendeu<span class="tick">✓</span></button>
+          <button type="button" class="opt" role="radio" aria-checked="false" data-value="Atendeu em parte"><kbd>C</kbd>Atendeu em parte<span class="tick">✓</span></button>
+          <button type="button" class="opt" role="radio" aria-checked="false" data-value="Não atendeu"><kbd>D</kbd>Não atendeu<span class="tick">✓</span></button>
+        </div>
+        <input type="hidden" name="expectativas" id="expectativas">
+        <span class="error"></span>
+      </div>
+    </div>
+
+    <div class="qblock" data-q="pratica" data-choice>
+      <div class="q"><span class="q-num"></span><h2>Você acha que vai usar o que aprendeu na prática?<span class="req">*</span></h2></div>
+      <div class="indent">
+        <div class="options" role="radiogroup" aria-label="Uso na prática">
+          <button type="button" class="opt" role="radio" aria-checked="false" data-value="Sim, bastante"><kbd>A</kbd>Sim, bastante<span class="tick">✓</span></button>
+          <button type="button" class="opt" role="radio" aria-checked="false" data-value="Um pouco"><kbd>B</kbd>Um pouco<span class="tick">✓</span></button>
+          <button type="button" class="opt" role="radio" aria-checked="false" data-value="Acho que não"><kbd>C</kbd>Acho que não<span class="tick">✓</span></button>
+        </div>
+        <input type="hidden" name="pratica" id="pratica">
+        <span class="error"></span>
+      </div>
+    </div>
+
+    <div class="qblock" data-q="gostou">
+      <div class="q"><span class="q-num"></span><h2><label for="gostou">O que você mais gostou?</label></h2></div>
+      <p class="desc indent">Opcional.</p>
+      <div class="indent">
+        <textarea class="big grow" id="gostou" name="gostou" rows="1" placeholder="Digite aqui…"></textarea>
+      </div>
+    </div>
+
+    <div class="qblock" data-q="melhorar">
+      <div class="q"><span class="q-num"></span><h2><label for="melhorar">O que poderia ser melhor?</label></h2></div>
+      <p class="desc indent">Opcional. Pode ser sincero(a), é assim que a gente melhora.</p>
+      <div class="indent">
+        <textarea class="big grow" id="melhorar" name="melhorar" rows="1" placeholder="Digite aqui…"></textarea>
+      </div>
+    </div>
+
+    <h3 class="group-title">Próximas oficinas</h3>
+
+    <div class="qblock" data-q="outra" data-choice>
+      <div class="q"><span class="q-num"></span><h2>Você participaria de outra oficina da NT Education?<span class="req">*</span></h2></div>
+      <div class="indent">
+        <div class="options" role="radiogroup" aria-label="Participaria de outra oficina">
+          <button type="button" class="opt" role="radio" aria-checked="false" data-value="Sim"><kbd>A</kbd>Sim<span class="tick">✓</span></button>
+          <button type="button" class="opt" role="radio" aria-checked="false" data-value="Talvez"><kbd>B</kbd>Talvez<span class="tick">✓</span></button>
+          <button type="button" class="opt" role="radio" aria-checked="false" data-value="Não"><kbd>C</kbd>Não<span class="tick">✓</span></button>
+        </div>
+        <input type="hidden" name="outra" id="outra">
+        <span class="error"></span>
+      </div>
+    </div>
+
+    <div class="qblock" data-q="temas">
+      <div class="q"><span class="q-num"></span><h2><label for="temas">Que temas você gostaria de ver nas próximas oficinas?</label></h2></div>
+      <p class="desc indent">Opcional.</p>
+      <div class="indent">
+        <textarea class="big grow" id="temas" name="temas" rows="1" placeholder="Ex.: patrocínio, palco…"></textarea>
+      </div>
+    </div>
+
+    <h3 class="group-title">Para terminar</h3>
+
+    <div class="qblock" data-q="comentario">
+      <div class="q"><span class="q-num"></span><h2><label for="comentario">Gostaria de deixar algum comentário?</label></h2></div>
+      <p class="desc indent">Opcional. Elogio, crítica, recado para quem conduziu a oficina…</p>
+      <div class="indent">
+        <textarea class="big grow" id="comentario" name="comentario" rows="1" placeholder="Digite aqui…"></textarea>
+      </div>
+    </div>
+
+    <div class="qblock" data-q="nome">
+      <div class="q"><span class="q-num"></span><h2><label for="nome">Qual é o seu nome?</label></h2></div>
+      <p class="desc indent">Opcional. Se preferir, deixe em branco e a sua avaliação fica anônima.</p>
+      <div class="indent">
+        <input class="big" type="text" id="nome" name="nome" placeholder="Digite aqui…" autocomplete="name">
+      </div>
+    </div>
+
+    <div class="qblock" data-q="depoimento" data-choice data-if="nome!=">
+      <div class="q"><span class="q-num"></span><h2>Podemos usar o seu comentário, com o seu primeiro nome, na divulgação das próximas oficinas?</h2></div>
+      <p class="desc indent">Opcional.</p>
+      <div class="indent">
+        <div class="options" role="radiogroup" aria-label="Autoriza uso do comentário">
+          <button type="button" class="opt" role="radio" aria-checked="false" data-value="Sim"><kbd>A</kbd>Sim, pode usar<span class="tick">✓</span></button>
+          <button type="button" class="opt" role="radio" aria-checked="false" data-value="Não"><kbd>B</kbd>Prefiro que não<span class="tick">✓</span></button>
+        </div>
+        <input type="hidden" name="depoimento" id="depoimento">
+      </div>
+    </div>
+
+    <div class="submit-area">
+      <span class="error" id="submitError"></span>
+      <div class="actions"><button type="submit" class="btn big-btn" id="submitBtn">Enviar avaliação</button></div>
+    </div>
+  </section>
+
+  <!-- Confirmação -->
+  <section class="screen welcome" data-id="fim" hidden>
+    <p class="eyebrow" id="doneEyebrow">Avaliação recebida</p>
+    <h1 id="doneTitle">Obrigado!</h1>
+    <p class="lead" id="doneText">Sua opinião vai ajudar a deixar as próximas oficinas ainda melhores. Até a próxima!</p>
+    <p class="hint" id="protocolo"></p>
+  </section>
+
+</form>
+
+<script>
+// URL do app da web do Google Apps Script (termina em /exec). Enquanto estiver vazio, o envio só é simulado em modo de teste.
+const ENDPOINT = "https://script.google.com/macros/s/AKfycbwmMQu69-3xhkkM4zb7wgKja6Yl3EMl6A-0iRWrOwYIlp3zoO_f3mHBROuRFDsDIyA/exec";
+const DRAFT_KEY = "avaliacao-oficina-producao-v1";
+const SENT_KEY = DRAFT_KEY + "-enviado";
+// Abra a página com ?teste no fim do endereço para testar. Esses envios vão para a aba "Testes" e não entram no resumo.
+const TESTE = new URLSearchParams(location.search).has("teste");
+
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const form = $("#form");
+const screens = $$(".screen");
+const blocks = $$(".qblock");
+let screenId = "inicio";
+
+// Perguntas que só aparecem conforme respostas anteriores (data-if="campo=valor" ou "campo!=" para "campo preenchido")
+const visivel = b => !b.hidden;
+function condicionais() {
+  $$("[data-if]").forEach(b => {
+    b.hidden = !b.dataset.if.split("&").every(c => {
+      const neg = c.includes("!="), [k, v] = c.split(neg ? "!=" : "=");
+      const atual = form.elements[k].value.trim();
+      return neg ? atual !== v : atual === v;
+    });
+  });
+  // Numeração só das perguntas visíveis
+  blocks.filter(visivel).forEach((b, i) => { $(".q-num", b).textContent = i + 1; });
+}
+
+/* ---------- Escolhas (A/B/C) ---------- */
+function choose(block, btn) {
+  $$(".opt", block).forEach(o => o.setAttribute("aria-checked", String(o === btn)));
+  $('input[type="hidden"]', block).value = btn.dataset.value;
+  const er = $(".error", block); if (er) er.textContent = "";
+  condicionais(); saveDraft(); updateProgress();
+}
+$$("[data-choice]").forEach(b => $$(".opt", b).forEach(o => o.addEventListener("click", () => choose(b, o))));
+
+/* ---------- Escalas de nota ---------- */
+function pick(scale, btn) {
+  $$(".pt", scale).forEach(o => o.setAttribute("aria-checked", String(o === btn)));
+  $("input", scale).value = btn.dataset.value;
+  const b = scale.closest(".qblock");
+  // Se a pergunta estava marcada com erro, confere de novo (no quadro de notas o erro só some quando tudo estiver preenchido)
+  if ($(".error", b).textContent) validateBlock(b);
+  saveDraft(); updateProgress();
+}
+$$(".scale").forEach(sc => $$(".pt", sc).forEach(p => p.addEventListener("click", () => pick(sc, p))));
+
+/* ---------- Validação ---------- */
+const filled = el => el.value.trim().length > 0;
+const NOTAS = ["conteudo", "didatica", "organizacao", "local", "duracao"];
+const checks = {
+  nps: () => filled($("#nps")) || "Escolha uma nota de 0 a 10.",
+  aspectos: () => NOTAS.every(n => filled(form.elements[n])) || "Dê uma nota para cada item.",
+  expectativas: () => filled($("#expectativas")) || "Escolha uma opção.",
+  pratica: () => filled($("#pratica")) || "Escolha uma opção.",
+  outra: () => filled($("#outra")) || "Escolha uma opção."
+};
+function validateBlock(b, show = true) {
+  const fn = checks[b.dataset.q]; if (!fn || !visivel(b)) return true;
+  const r = fn(), err = $(".error", b);
+  if (show && err) err.textContent = r === true ? "" : "⚠ " + r;
+  if (show) {
+    $$(".big", b).forEach(i => i.classList.toggle("bad", r !== true));
+    $$(".rate-row", b).forEach(row => row.classList.toggle("bad", !filled($("input", row))));
+  }
+  return r === true;
+}
+
+/* ---------- Progresso ---------- */
+const required = blocks.filter(b => checks[b.dataset.q]);
+function updateProgress() {
+  if (screenId === "fim") { $("#bar").style.width = "100%"; return; }
+  if (screenId !== "perguntas") { $("#bar").style.width = "0"; return; }
+  const req = required.filter(visivel), done = req.filter(b => checks[b.dataset.q]() === true).length;
+  $("#bar").style.width = (4 + (done / req.length) * 96) + "%";
+}
+
+/* ---------- Telas ---------- */
+function show(id) {
+  screenId = id;
+  screens.forEach(s => { s.hidden = s.dataset.id !== id; s.classList.remove("enter"); });
+  const s = $(`[data-id="${id}"]`);
+  void s.offsetWidth; s.classList.add("enter");
+  form.classList.toggle("long", id === "perguntas");
+  window.scrollTo({ top: 0, behavior: "instant" });
+  if (matchMedia("(hover: hover)").matches) {
+    const f = id === "perguntas" ? $('[data-q="nps"] .pt') : $(".actions .btn", s);
+    if (f) setTimeout(() => f.focus({ preventScroll: true }), 60);
+  }
+  updateProgress(); saveDraft();
+}
+$$("[data-go]").forEach(b => b.addEventListener("click", () => show(b.dataset.go)));
+
+// Enter: na abertura avança; na página de perguntas pula para o próximo campo
+const fieldOrder = () => $$('[data-id="perguntas"] input:not([type="hidden"]), [data-id="perguntas"] textarea').filter(el => !el.closest("[hidden]"));
+document.addEventListener("keydown", e => {
+  if (e.key !== "Enter") return;
+  const t = e.target;
+  if (screenId === "inicio") {
+    if (t.tagName === "BUTTON" && !t.closest(".actions")) return;
+    const go = $('[data-id="inicio"] [data-go]');
+    if (go) { e.preventDefault(); go.click(); }
+    return;
+  }
+  if (screenId !== "perguntas") return;
+  if (t.tagName === "TEXTAREA") { if (e.shiftKey) return; }
+  else if (t.tagName === "BUTTON") return;
+  if (!["INPUT", "TEXTAREA"].includes(t.tagName)) return;
+  e.preventDefault();
+  const list = fieldOrder(), nextEl = list[list.indexOf(t) + 1];
+  if (nextEl) { nextEl.focus(); nextEl.scrollIntoView({ block: "center", behavior: "smooth" }); }
+});
+// Atalhos: A/B/C nas opções; números nas escalas de nota
+document.addEventListener("keydown", e => {
+  if (e.metaKey || e.ctrlKey || e.altKey || e.key.length !== 1 || !e.target.closest) return;
+  const sc = e.target.closest(".scale");
+  if (sc) {
+    const p = $$(".pt", sc).find(o => o.dataset.value === e.key);
+    if (p) { e.preventDefault(); p.focus(); pick(sc, p); }
+    return;
+  }
+  const b = e.target.closest("[data-choice]");
+  if (!b) return;
+  const opts = $$(".opt", b), idx = "abcdefgh".indexOf(e.key.toLowerCase());
+  if (idx >= 0 && idx < opts.length) { e.preventDefault(); opts[idx].focus(); choose(b, opts[idx]); }
+});
+
+// Caixas de texto crescem com o texto
+// (soma a borda de baixo, porque a altura inclui a borda e o scrollHeight não)
+const grow = el => { el.style.height = "auto"; el.style.height = el.scrollHeight + el.offsetHeight - el.clientHeight + "px"; };
+$$("textarea.grow").forEach(t => t.addEventListener("input", () => grow(t)));
+// Ao girar o celular ou mudar a largura da janela, reajusta a altura das caixas já preenchidas
+addEventListener("resize", () => $$("textarea.grow").forEach(t => { if (t.value) grow(t); }));
+// Ao digitar, limpa o erro daquela pergunta e atualiza perguntas condicionais
+form.addEventListener("input", e => {
+  const b = e.target.closest(".qblock");
+  if (b) { const er = $(".error", b); if (er) er.textContent = ""; e.target.classList.remove("bad"); }
+  condicionais(); updateProgress();
+});
+
+/* ---------- Rascunho ---------- */
+function collect() {
+  const f = new FormData(form), d = {};
+  for (const [k, v] of f.entries()) d[k] = String(v).trim();
+  // Respostas de perguntas escondidas não são enviadas
+  $$("[data-if]").filter(b => b.hidden).forEach(b => $$("input, textarea", b).forEach(el => { if (el.name) d[el.name] = ""; }));
+  return d;
+}
+let saveTimer;
+function saveDraft() {
+  if (screenId === "fim") return;
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => { try { localStorage.setItem(DRAFT_KEY, JSON.stringify({ ...collect(), _tela: screenId })); } catch (e) {} }, 250);
+}
+function marcar(container) {
+  const v = $('input[type="hidden"]', container).value;
+  $$(".opt, .pt", container).forEach(o => o.setAttribute("aria-checked", String(!!v && o.dataset.value === v)));
+}
+function loadDraft() {
+  // Quem já enviou neste navegador vê o agradecimento em vez do formulário (não vale no modo de teste)
+  let enviado = null;
+  try { enviado = TESTE ? null : localStorage.getItem(SENT_KEY); } catch (e) {}
+  if (enviado !== null) {
+    $("#doneEyebrow").textContent = "Avaliação já enviada";
+    $("#doneText").textContent = "Você já respondeu esta pesquisa neste aparelho. Obrigado pela sua opinião!";
+    $("#protocolo").textContent = enviado ? `Código da resposta: ${enviado}` : "";
+    show("fim");
+    return;
+  }
+  let d = null;
+  try { d = JSON.parse(localStorage.getItem(DRAFT_KEY) || "null"); } catch (e) {}
+  d = d || {};
+  for (const [k, v] of Object.entries(d)) {
+    const el = form.elements[k];
+    if (el && typeof v === "string" && !(el instanceof RadioNodeList)) el.value = v;
+  }
+  $$("[data-choice]").forEach(marcar);
+  $$(".scale").forEach(marcar);
+  condicionais();
+  show(d._tela === "perguntas" ? "perguntas" : "inicio");
+  requestAnimationFrame(() => $$("textarea.grow").forEach(t => { if (t.value) grow(t); }));
+}
+form.addEventListener("input", saveDraft);
+form.addEventListener("change", saveDraft);
+
+/* ---------- Envio ---------- */
+function concluir(dados, res) {
+  try {
+    localStorage.removeItem(DRAFT_KEY);
+    if (!TESTE) localStorage.setItem(SENT_KEY, res.protocolo || "");
+  } catch (x) {}
+  const primeiro = (dados.nome || "").split(/\s+/)[0];
+  $("#doneTitle").textContent = primeiro ? `Obrigado, ${primeiro}!` : "Obrigado!";
+  $("#protocolo").textContent = res.protocolo ? `Código da resposta: ${res.protocolo}` : "";
+  show("fim");
+}
+form.addEventListener("submit", async e => {
+  e.preventDefault();
+  if (screenId !== "perguntas") return;
+  let first = null;
+  blocks.forEach(b => { if (!validateBlock(b) && !first) first = b; });
+  const err = $("#submitError");
+  if (first) {
+    err.textContent = "⚠ Há perguntas sem resposta. Elas estão marcadas em vermelho.";
+    first.scrollIntoView({ block: "start", behavior: "smooth" });
+    const f = $(".rate-row.bad .pt, .pt, .opt, .big", first);
+    if (f) setTimeout(() => f.focus({ preventScroll: true }), 350);
+    return;
+  }
+  if (!ENDPOINT && !TESTE) {
+    err.textContent = "⚠ A pesquisa ainda não está recebendo respostas. Tente novamente mais tarde.";
+    return;
+  }
+  err.textContent = "";
+  const btn = $("#submitBtn");
+  btn.disabled = true; btn.textContent = "Enviando…";
+  const dados = { ...collect(), teste: TESTE };
+  try {
+    let res = { ok: true, protocolo: "" };
+    if (ENDPOINT) {
+      // text/plain evita a checagem de CORS que o Apps Script não responde
+      const r = await fetch(ENDPOINT, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(dados) });
+      res = await r.json().catch(() => ({}));
+      if (!r.ok || !res.ok) throw new Error(res.erro || "HTTP " + r.status);
+    } else {
+      console.info("Envio simulado (ENDPOINT vazio):", dados);
+    }
+    concluir(dados, res);
+  } catch (x) {
+    err.textContent = "⚠ Não foi possível enviar agora. Verifique a conexão e tente de novo. Suas respostas continuam salvas.";
+  } finally {
+    btn.disabled = false; btn.textContent = "Enviar avaliação";
+  }
+});
+
+if (TESTE) {
+  const t = document.createElement("div");
+  t.className = "test-banner";
+  t.textContent = "Modo de teste: as respostas enviadas aqui vão para a aba Testes e não entram no resumo.";
+  document.body.append(t);
+}
+loadDraft();
+</script>
+</body>
+</html>
